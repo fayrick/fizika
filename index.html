@@ -1,0 +1,3809 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe3">
+  <meta name="description" content="Интерактивный тренажёр по физике для 7 класса: весь материал учебника с 1-й по 110-ю страницу, 32 вопроса, тренировка с подсказками, пробная контрольная на 35 минут и разбор каждого ответа.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Физика до 110-й страницы · тренажёр, 7 класс</title>
+  <style>
+    :root {
+      --bg: #f4efe3;
+      --paper: #fffdf7;
+      --paper-soft: #faf6ec;
+      --ink: #1f2a28;
+      --ink-soft: #48524e;
+      --muted: #72796f;
+      --line: #ded5c3;
+      --line-strong: #c8bca5;
+      --teal: #155e58;
+      --teal-dark: #0c423e;
+      --teal-soft: #e4f0ec;
+      --orange: #d9773f;
+      --orange-dark: #a94f20;
+      --orange-soft: #fbe9db;
+      --green: #2f7d58;
+      --green-soft: #e7f3ea;
+      --red: #b4453b;
+      --red-soft: #f9e5e1;
+      --yellow: #efc766;
+      --shadow: 0 26px 60px -32px rgba(29, 47, 42, 0.45);
+      --radius: 24px;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(1100px 620px at 96% -4%, rgba(217, 119, 63, 0.17), transparent 62%),
+        radial-gradient(900px 560px at -8% 36%, rgba(21, 94, 88, 0.13), transparent 62%),
+        linear-gradient(rgba(21, 94, 88, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(21, 94, 88, 0.035) 1px, transparent 1px);
+      background-size: auto, auto, 34px 34px, 34px 34px;
+      background-attachment: fixed;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.dialog-open {
+      overflow: hidden;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    svg {
+      display: block;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .screen {
+      min-height: 60vh;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -80px;
+      left: 20px;
+      z-index: 50;
+      padding: 10px 16px;
+      color: #fff;
+      background: var(--teal-dark);
+      border-radius: 0 0 12px 12px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: top 0.2s;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(217, 119, 63, 0.72);
+      outline-offset: 3px;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: 14px;
+    }
+
+    .brand-mark {
+      display: grid;
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      color: #fff;
+      background: var(--teal);
+      border-radius: 13px;
+      box-shadow: 0 10px 18px -12px rgba(12, 66, 62, 0.9);
+    }
+
+    .brand-mark svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.05;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      color: var(--ink-soft);
+      background: rgba(255, 253, 247, 0.68);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .source-pill::before {
+      width: 7px;
+      height: 7px;
+      content: "";
+      background: var(--orange);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(217, 119, 63, 0.16);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 13px 22px;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+      text-decoration: none;
+      white-space: normal;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn--primary {
+      color: #fff;
+      background: var(--teal);
+      box-shadow: 0 14px 26px -16px rgba(12, 66, 62, 0.9);
+    }
+
+    .btn--primary:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn--secondary {
+      color: var(--teal-dark);
+      background: rgba(255, 253, 247, 0.78);
+      border-color: var(--line-strong);
+    }
+
+    .btn--secondary:hover {
+      background: var(--paper);
+      border-color: var(--teal);
+    }
+
+    .btn--ghost {
+      min-height: 42px;
+      padding-inline: 8px;
+      color: var(--ink-soft);
+    }
+
+    .btn--ghost:hover {
+      color: var(--teal-dark);
+    }
+
+    .btn--danger {
+      color: #fff;
+      background: var(--red);
+      box-shadow: 0 14px 26px -16px rgba(120, 30, 24, 0.9);
+    }
+
+    .btn--danger:hover {
+      background: #95352c;
+    }
+
+    .btn[disabled] {
+      cursor: not-allowed;
+      opacity: 0.46;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn .arrow {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    /* ---------- Start screen ---------- */
+
+    .start-screen {
+      padding-bottom: 40px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(350px, 0.96fr);
+      gap: clamp(36px, 6vw, 82px);
+      align-items: center;
+      padding: 46px 0 54px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      color: var(--teal);
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.17em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      content: "";
+      background: var(--orange);
+      border-radius: 2px;
+    }
+
+    .hero h1 {
+      max-width: 10ch;
+      margin: 18px 0 24px;
+      font-family: var(--font-serif);
+      font-size: clamp(3.5rem, 7.2vw, 5.7rem);
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      line-height: 0.93;
+    }
+
+    .hero h1:focus,
+    .question-card h2:focus {
+      outline: none;
+    }
+
+    .hero h1 .highlight {
+      color: var(--teal);
+      background: linear-gradient(transparent 70%, rgba(217, 119, 63, 0.44) 70%);
+      padding-inline: 0.02em;
+    }
+
+    .hero-lead {
+      max-width: 53ch;
+      margin: 0 0 24px;
+      color: var(--ink-soft);
+      font-size: 1.06rem;
+      line-height: 1.65;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin: 0 0 30px;
+      padding: 0;
+      color: var(--ink-soft);
+      font-size: 0.87rem;
+      list-style: none;
+    }
+
+    .hero-points li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .hero-points svg {
+      flex: 0 0 auto;
+      width: 17px;
+      height: 17px;
+      color: var(--teal);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .hero-note {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .hero-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lab-card {
+      position: relative;
+      width: min(100%, 490px);
+      padding: 22px 22px 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      transform: rotate(1.2deg);
+    }
+
+    .lab-card::before {
+      position: absolute;
+      inset: 12px;
+      content: "";
+      border: 1px dashed rgba(21, 94, 88, 0.15);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .sticker {
+      position: absolute;
+      top: -18px;
+      right: -16px;
+      z-index: 2;
+      padding: 11px 15px;
+      color: #2e1a0d;
+      background: var(--orange);
+      border-radius: 12px;
+      box-shadow: 0 12px 20px -12px rgba(69, 38, 16, 0.65);
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.1;
+      transform: rotate(5deg);
+    }
+
+    .sticker small {
+      display: block;
+      margin-bottom: 3px;
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      opacity: 0.75;
+      text-transform: uppercase;
+    }
+
+    .lab-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 3px;
+    }
+
+    .lab-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--teal-dark);
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .lab-label::before {
+      width: 7px;
+      height: 7px;
+      content: "";
+      background: var(--teal);
+      border-radius: 50%;
+    }
+
+    .lab-meta {
+      color: var(--muted);
+      font-family: var(--font-serif);
+      font-size: 0.84rem;
+      font-style: italic;
+    }
+
+    .lab-svg {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: auto;
+      margin: 2px 0 0;
+    }
+
+    .route-list {
+      position: relative;
+      display: grid;
+      gap: 0;
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .route-list::before {
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      left: 15px;
+      width: 2px;
+      content: "";
+      background: repeating-linear-gradient(to bottom, rgba(21, 94, 88, 0.25) 0 4px, transparent 4px 9px);
+    }
+
+    .route-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 9px 0;
+    }
+
+    .route-num {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      border: 1px solid rgba(21, 94, 88, 0.16);
+      border-radius: 50%;
+      font-size: 0.68rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .route-item:last-child .route-num {
+      color: var(--orange-dark);
+      background: var(--orange-soft);
+      border-color: rgba(217, 119, 63, 0.24);
+    }
+
+    .route-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding-top: 3px;
+    }
+
+    .route-body strong {
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .route-body span {
+      color: var(--muted);
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-style: italic;
+    }
+
+    .lab-caption {
+      position: relative;
+      z-index: 1;
+      margin: 6px 0 0;
+      padding-top: 14px;
+      color: var(--ink-soft);
+      border-top: 1px dashed var(--line);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .svg-label {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .svg-label.orange {
+      fill: var(--orange-dark);
+    }
+
+    .svg-label.green {
+      fill: #25684a;
+    }
+
+    .svg-small {
+      fill: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .section {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      max-width: 18ch;
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.04;
+    }
+
+    .section-note {
+      max-width: 36ch;
+      margin: 0 0 3px;
+      color: var(--muted);
+      font-size: 0.87rem;
+      line-height: 1.55;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .mode-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      padding: 28px;
+      overflow: hidden;
+      background: rgba(255, 253, 247, 0.82);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 42px -36px rgba(29, 47, 42, 0.55);
+    }
+
+    .mode-card::after {
+      position: absolute;
+      right: -88px;
+      bottom: -104px;
+      width: 250px;
+      height: 250px;
+      content: "";
+      background: var(--teal-soft);
+      border-radius: 50%;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .mode-card--exam::after {
+      background: var(--orange-soft);
+    }
+
+    .mode-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .mode-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .mode-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 6px 10px;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .mode-card--exam .mode-badge {
+      color: var(--orange-dark);
+      background: var(--orange-soft);
+    }
+
+    .mode-icon {
+      display: grid;
+      flex: 0 0 auto;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      color: var(--teal);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .mode-card--exam .mode-icon {
+      color: var(--orange-dark);
+    }
+
+    .mode-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .mode-name {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.15rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+    }
+
+    .mode-desc {
+      max-width: 48ch;
+      margin: 0 0 18px;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .mode-features {
+      display: grid;
+      gap: 9px;
+      margin: 0 0 24px;
+      padding: 0;
+      color: var(--ink-soft);
+      font-size: 0.87rem;
+      list-style: none;
+    }
+
+    .mode-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.45;
+    }
+
+    .mode-features svg {
+      flex: 0 0 auto;
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
+      color: var(--teal);
+    }
+
+    .mode-card .btn {
+      align-self: flex-start;
+      margin-top: auto;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rule-card {
+      min-width: 0;
+      padding: 0 22px;
+      border-left: 1px solid var(--line);
+    }
+
+    .rule-card:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .rule-card:last-child {
+      padding-right: 0;
+    }
+
+    .rule-num {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--orange-dark);
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .rule-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .rule-card p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+
+    .rule-card p + p {
+      margin-top: 7px;
+    }
+
+    .formula {
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-style: italic;
+      letter-spacing: 0.01em;
+    }
+
+    .tip {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-top: 18px;
+      padding: 18px 20px;
+      background: #fbf2df;
+      border: 1px solid rgba(217, 119, 63, 0.25);
+      border-left: 4px solid var(--orange);
+      border-radius: 16px;
+    }
+
+    .tip-mark {
+      display: grid;
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      color: var(--orange-dark);
+      background: rgba(255, 253, 247, 0.76);
+      border-radius: 9px;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .tip p {
+      margin: 1px 0 0;
+      color: #5c4a37;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .tip strong {
+      color: var(--ink);
+    }
+
+    /* ---------- Quiz screen ---------- */
+
+    .quiz-wrap {
+      width: min(860px, calc(100% - 40px));
+      margin-inline: auto;
+      padding: 22px 0 72px;
+    }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-top-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .mode-chip,
+    .answered-pill,
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      color: var(--teal-dark);
+      background: rgba(255, 253, 247, 0.76);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .mode-chip--exam {
+      color: var(--orange-dark);
+    }
+
+    .answered-pill {
+      color: var(--ink-soft);
+    }
+
+    .timer-pill {
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      border-color: rgba(21, 94, 88, 0.18);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .timer-pill.is-low {
+      color: #8f3227;
+      background: var(--red-soft);
+      border-color: rgba(180, 69, 59, 0.25);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 16px;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .progress-track {
+      height: 7px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      background: #e5dcc9;
+      border-radius: 999px;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), #2f8a7e);
+      border-radius: inherit;
+      transition: width 0.35s ease;
+    }
+
+    .question-card {
+      padding: 34px 36px 28px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .question-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+
+    .topic-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      color: var(--orange-dark);
+      background: var(--orange-soft);
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    .question-number {
+      color: var(--muted);
+      font-family: var(--font-serif);
+      font-size: 0.91rem;
+      font-style: italic;
+    }
+
+    .question-card h2 {
+      max-width: 32ch;
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 3.4vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+
+    .question-text {
+      max-width: 70ch;
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.99rem;
+      line-height: 1.62;
+    }
+
+    .question-figure {
+      margin-top: 20px;
+      padding: 10px 14px 4px;
+      overflow: hidden;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    .question-figure svg {
+      width: 100%;
+      height: auto;
+      max-height: 230px;
+      margin-inline: auto;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .option {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin: 0;
+      padding: 14px 17px;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .option:hover {
+      background: #fff;
+      border-color: #a1c4bd;
+    }
+
+    .option input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .option-letter {
+      display: grid;
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      color: var(--ink-soft);
+      background: #f1ebde;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .option-text {
+      flex: 1;
+      min-width: 0;
+      padding-top: 4px;
+      color: var(--ink);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .option-status {
+      display: grid;
+      flex: 0 0 auto;
+      width: 22px;
+      min-height: 34px;
+      place-items: center;
+      color: transparent;
+    }
+
+    .option-status svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .option.is-selected {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(21, 94, 88, 0.09);
+    }
+
+    .option.is-selected .option-letter {
+      color: #fff;
+      background: var(--teal);
+    }
+
+    .option:has(input:focus-visible) {
+      outline: 3px solid rgba(217, 119, 63, 0.72);
+      outline-offset: 2px;
+    }
+
+    .option.is-correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      box-shadow: none;
+    }
+
+    .option.is-correct .option-letter {
+      color: #fff;
+      background: var(--green);
+    }
+
+    .option.is-correct .option-status {
+      color: var(--green);
+    }
+
+    .option.is-wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      box-shadow: none;
+    }
+
+    .option.is-wrong .option-letter {
+      color: #fff;
+      background: var(--red);
+    }
+
+    .option.is-wrong .option-status {
+      color: var(--red);
+    }
+
+    .options.is-locked .option {
+      cursor: default;
+    }
+
+    .options.is-locked .option:hover {
+      background: var(--paper);
+      border-color: var(--line);
+    }
+
+    .options.is-locked .option.is-selected:hover {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+    }
+
+    .options.is-locked .option.is-correct:hover {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+
+    .options.is-locked .option.is-wrong:hover {
+      background: var(--red-soft);
+      border-color: var(--red);
+    }
+
+    .feedback {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      margin-top: 18px;
+      padding: 17px 18px;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      outline: none;
+    }
+
+    .feedback--correct {
+      color: #1d5138;
+      background: var(--green-soft);
+      border-color: rgba(47, 125, 88, 0.25);
+    }
+
+    .feedback--wrong {
+      color: #6e391d;
+      background: #fdf0e5;
+      border-color: rgba(217, 119, 63, 0.3);
+    }
+
+    .feedback-icon {
+      display: grid;
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      color: var(--teal);
+      background: rgba(255, 253, 247, 0.82);
+      border-radius: 50%;
+    }
+
+    .feedback--wrong .feedback-icon {
+      color: var(--orange-dark);
+    }
+
+    .feedback-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .feedback h3 {
+      margin: 0 0 3px;
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .feedback p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .feedback .feedback-answer {
+      margin-bottom: 5px;
+    }
+
+    .feedback strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 22px;
+    }
+
+    .quiz-actions .btn--primary {
+      margin-left: auto;
+    }
+
+    .quiz-actions .btn--secondary {
+      margin-right: auto;
+    }
+
+    /* ---------- Result screen ---------- */
+
+    .result-wrap {
+      width: min(960px, calc(100% - 40px));
+      margin-inline: auto;
+      padding: 22px 0 76px;
+    }
+
+    .result-hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: clamp(26px, 5vw, 46px);
+      align-items: center;
+      padding: clamp(26px, 5vw, 42px);
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-hero::after {
+      position: absolute;
+      top: -140px;
+      right: -110px;
+      width: 330px;
+      height: 330px;
+      content: "";
+      background: radial-gradient(circle, rgba(217, 119, 63, 0.16), transparent 68%);
+      pointer-events: none;
+    }
+
+    .result-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .score-ring {
+      --p: 0%;
+      --ring: var(--teal);
+      position: relative;
+      display: grid;
+      flex: 0 0 auto;
+      width: 178px;
+      height: 178px;
+      place-items: center;
+      background: conic-gradient(var(--ring) var(--p), #ede5d6 0);
+      border-radius: 50%;
+    }
+
+    .score-ring::before {
+      position: absolute;
+      inset: 12px;
+      content: "";
+      background: var(--paper);
+      border-radius: 50%;
+    }
+
+    .score-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .score-value {
+      display: block;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 3.05rem;
+      font-weight: 600;
+      letter-spacing: -0.06em;
+      line-height: 1;
+    }
+
+    .score-label {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .result-eyebrow {
+      margin: 0 0 9px;
+      color: var(--teal);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .result-title {
+      max-width: 24ch;
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      outline: none;
+    }
+
+    .result-text {
+      max-width: 56ch;
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .result-note {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      margin: 12px 0 0;
+      padding: 7px 11px;
+      color: #6e391d;
+      background: #fdf0e5;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .result-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 20px 0 22px;
+    }
+
+    .stat {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 9px 12px;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .stat strong {
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      align-items: center;
+    }
+
+    .review-section {
+      margin-top: 38px;
+    }
+
+    .review-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .review-head h2 {
+      margin: 0 0 3px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.3vw, 2.35rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+    }
+
+    .review-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .review-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      background: #e9e0cf;
+      border-radius: 999px;
+    }
+
+    .review-tab {
+      padding: 8px 13px;
+      color: var(--ink-soft);
+      background: transparent;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    .review-tab:hover {
+      color: var(--ink);
+    }
+
+    .review-tab[aria-pressed="true"] {
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 0 2px 7px rgba(31, 42, 40, 0.08);
+    }
+
+    .review-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--line);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .review-item + .review-item {
+      margin-top: 9px;
+    }
+
+    .review-item.is-correct {
+      border-left-color: var(--green);
+    }
+
+    .review-item.is-wrong {
+      border-left-color: var(--red);
+    }
+
+    .review-item summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 17px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .review-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .review-item summary::after {
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      margin-left: 2px;
+      content: "";
+      border-right: 2px solid var(--muted);
+      border-bottom: 2px solid var(--muted);
+      transform: rotate(45deg);
+      transition: transform 0.2s ease;
+    }
+
+    .review-item[open] summary::after {
+      transform: rotate(-135deg);
+    }
+
+    .review-item summary:hover {
+      background: rgba(250, 246, 236, 0.8);
+    }
+
+    .review-num {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      font-style: italic;
+    }
+
+    .review-title {
+      flex: 1;
+      min-width: 0;
+      color: var(--ink);
+      font-size: 0.93rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .review-result {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .review-result svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .review-item.is-correct .review-result {
+      color: var(--green);
+    }
+
+    .review-item.is-wrong .review-result {
+      color: var(--red);
+    }
+
+    .review-body {
+      padding: 0 18px 18px 40px;
+      border-top: 1px dashed var(--line);
+      margin-inline: 18px;
+      padding-top: 14px;
+    }
+
+    .review-question {
+      margin: 0 0 12px;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .review-answers {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .review-answer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      line-height: 1.4;
+    }
+
+    .review-answer span {
+      color: var(--muted);
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .review-answer strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .review-answer.is-bad {
+      background: var(--red-soft);
+    }
+
+    .review-answer.is-ok {
+      background: var(--green-soft);
+    }
+
+    .review-explanation {
+      padding: 12px 14px;
+      background: #f8f3e8;
+      border-radius: 11px;
+    }
+
+    .review-explanation span {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--orange-dark);
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .review-explanation p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+
+    /* ---------- Dialog ---------- */
+
+    .confirm-dialog {
+      width: min(440px, calc(100vw - 32px));
+      max-width: none;
+      padding: 0;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+    }
+
+    .confirm-dialog::backdrop {
+      background: rgba(17, 28, 25, 0.56);
+      backdrop-filter: blur(3px);
+    }
+
+    .confirm-panel {
+      padding: 27px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.55);
+    }
+
+    .confirm-eyebrow {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--orange-dark);
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .confirm-panel h2 {
+      margin: 0 0 9px;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+
+    .confirm-panel p {
+      margin: 0 0 22px;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .site-footer {
+      padding: 28px 0 34px;
+      color: var(--muted);
+      border-top: 1px solid rgba(200, 188, 165, 0.55);
+      font-size: 0.78rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 24px;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    .footer-source {
+      color: var(--ink-soft);
+    }
+
+    /* ---------- Motion ---------- */
+
+    @media (prefers-reduced-motion: no-preference) {
+      .screen:not([hidden]) {
+        animation: screen-enter 0.34s ease both;
+      }
+
+      .lab-card {
+        animation: lab-float 7s ease-in-out infinite;
+      }
+    }
+
+    @keyframes screen-enter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes lab-float {
+      0%,
+      100% {
+        transform: rotate(1.2deg) translateY(0);
+      }
+      50% {
+        transform: rotate(0.5deg) translateY(-6px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ---------- Responsive ---------- */
+
+    @media (max-width: 1000px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+        padding-top: 36px;
+      }
+
+      .hero-art {
+        justify-content: flex-start;
+      }
+
+      .lab-card {
+        width: min(100%, 540px);
+      }
+
+      .rules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 26px;
+      }
+
+      .rule-card:nth-child(3) {
+        padding-left: 0;
+        border-left: 0;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .mode-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .section-note {
+        max-width: 52ch;
+      }
+
+      .result-hero {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: start;
+      }
+
+      .score-ring {
+        width: 150px;
+        height: 150px;
+      }
+
+      .score-value {
+        font-size: 2.55rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .site-header {
+        padding: 16px 0;
+      }
+
+      .source-pill {
+        display: none;
+      }
+
+      .hero {
+        padding: 24px 0 42px;
+      }
+
+      .hero h1 {
+        margin-top: 14px;
+        font-size: clamp(3.25rem, 16vw, 4.4rem);
+      }
+
+      .hero-lead {
+        font-size: 1rem;
+      }
+
+      .hero-points {
+        gap: 7px 14px;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+      }
+
+      .hero-actions .btn {
+        flex: 1 1 220px;
+      }
+
+      .lab-card {
+        padding: 18px 16px 15px;
+      }
+
+      .sticker {
+        top: -15px;
+        right: 6px;
+      }
+
+      .mode-card {
+        padding: 23px;
+      }
+
+      .rules-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 4px 0;
+        border-bottom: 0;
+      }
+
+      .rule-card,
+      .rule-card:first-child,
+      .rule-card:nth-child(3),
+      .rule-card:last-child {
+        padding: 20px 0;
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .rule-card:first-child {
+        border-top: 0;
+      }
+
+      .rule-card:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .tip {
+        padding: 15px;
+      }
+
+      .quiz-wrap,
+      .result-wrap {
+        width: min(100% - 28px, 860px);
+        padding-top: 14px;
+      }
+
+      .question-card {
+        padding: 25px 20px 22px;
+        border-radius: 23px;
+      }
+
+      .question-card h2 {
+        font-size: clamp(1.55rem, 7.5vw, 2rem);
+      }
+
+      .option {
+        padding: 12px 13px;
+        gap: 10px;
+      }
+
+      .option-letter {
+        width: 31px;
+        height: 31px;
+      }
+
+      .option-text {
+        padding-top: 3px;
+        font-size: 0.92rem;
+      }
+
+      .review-item summary {
+        gap: 9px;
+        padding: 13px 13px;
+      }
+
+      .review-body {
+        padding: 13px 0 15px;
+        margin-inline: 13px;
+        padding-left: 0;
+      }
+
+      .review-title {
+        font-size: 0.89rem;
+      }
+
+      .review-result {
+        font-size: 0;
+      }
+
+      .review-result svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .result-actions .btn {
+        flex: 1 1 200px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .quiz-top {
+        align-items: flex-start;
+      }
+
+      .quiz-top-right {
+        justify-content: flex-start;
+      }
+
+      .quiz-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .quiz-actions .btn {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .question-meta {
+        font-size: 0.7rem;
+      }
+
+      .confirm-actions {
+        flex-direction: column-reverse;
+      }
+
+      .confirm-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header container">
+    <a class="brand" href="#" id="brand-home" aria-label="Тренажёр по физике — на главную">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="2.1" fill="currentColor"/>
+          <path d="M12 3.2c2.9 0 5.2 3.9 5.2 8.8s-2.3 8.8-5.2 8.8S6.8 16.9 6.8 12 9.1 3.2 12 3.2Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M4.5 7.6c1.45-2.5 6.1-3.6 10.3-1.2 4.2 2.4 6.6 6.3 5.2 8.8-1.45 2.5-6.1 3.6-10.3 1.2-4.2-2.4-6.6-6.3-5.2-8.8Z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <span class="brand-title">Физика · тренажёр</span>
+        <span class="brand-sub">7 класс</span>
+      </span>
+    </a>
+    <span class="source-pill" aria-label="Материал: параграфы с 1 по 33, страницы с 1 по 110">§ 1–33 · с. 1–110</span>
+  </header>
+
+  <main id="main">
+    <!-- ================= START ================= -->
+    <section class="screen start-screen" id="screen-start" aria-labelledby="start-title">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Подготовка к контрольной · 7 класс</p>
+            <h1 id="start-title" tabindex="-1">Физика<br><span class="highlight">до 110-й</span></h1>
+            <p class="hero-lead">
+              Весь материал учебника с 1-й по 110-ю страницу: измерения, молекулы, движение,
+              плотность, силы и трение покоя. 32 вопроса с объяснениями — чтобы чувствовать себя увереннее на контрольной.
+            </p>
+            <ul class="hero-points" aria-label="Особенности тренажёра">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 4.8h9.3a2.7 2.7 0 0 1 2.7 2.7v9.3M6 4.8v14.4h14.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                32 вопроса по материалу до с. 110
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="m5 12.5 4.2 4.1L19 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                разбор каждого ответа
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="m8.3 12.3 2.5 2.5 4.9-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                без регистрации
+              </li>
+            </ul>
+            <div class="hero-actions">
+              <button class="btn btn--primary" type="button" data-start-mode="training">
+                Начать тренировку
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h13m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="btn btn--secondary" type="button" data-start-mode="exam">
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M12 7.5V12l3 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Пробная контрольная
+              </button>
+            </div>
+            <p class="hero-note">Новый набор вопросов. Прогресс сохраняется: обновление страницы не сбросит текущую попытку.</p>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <div class="lab-card">
+              <div class="sticker">
+                <small>вопросов</small>
+                32
+              </div>
+              <div class="lab-top">
+                <span class="lab-label">Маршрут повторения</span>
+              </div>
+              <ol class="route-list">
+                <li class="route-item">
+                  <span class="route-num">01</span>
+                  <span class="route-body">
+                    <strong>Измерения и опыт</strong>
+                    <span>§ 1–6</span>
+                  </span>
+                </li>
+                <li class="route-item">
+                  <span class="route-num">02</span>
+                  <span class="route-body">
+                    <strong>Строение вещества</strong>
+                    <span>§ 7–13</span>
+                  </span>
+                </li>
+                <li class="route-item">
+                  <span class="route-num">03</span>
+                  <span class="route-body">
+                    <strong>Движение и взаимодействие</strong>
+                    <span>§ 14–24</span>
+                  </span>
+                </li>
+                <li class="route-item">
+                  <span class="route-num">04</span>
+                  <span class="route-body">
+                    <strong>Силы</strong>
+                    <span>§ 25–31</span>
+                  </span>
+                </li>
+                <li class="route-item">
+                  <span class="route-num">05</span>
+                  <span class="route-body">
+                    <strong>Трение покоя</strong>
+                    <span>§ 32–33</span>
+                  </span>
+                </li>
+              </ol>
+              <p class="lab-caption">
+                Пять остановок — и весь материал с 1-й по 110-ю страницу повторён.
+                Можно переходить к вопросам.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="section container" aria-labelledby="modes-title">
+        <div class="section-head">
+          <h2 id="modes-title">Выбери формат</h2>
+          <p class="section-note">Сначала удобно потренироваться с подсказками, а потом проверить себя на время.</p>
+        </div>
+        <div class="mode-grid">
+          <article class="mode-card">
+            <div class="mode-top">
+              <span class="mode-badge">Рекомендуется</span>
+              <span class="mode-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="m9.2 12.2 2 2 3.8-4.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="mode-name">Тренировка</h3>
+            <p class="mode-desc">Спокойный разбор всего материала. После каждого ответа сразу видно, верно ли ты ответил, и почему.</p>
+            <ul class="mode-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.1L19 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                32 вопроса без таймера
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.1L19 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                объяснение сразу после ответа
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.1L19 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                можно разбираться в своём темпе
+              </li>
+            </ul>
+            <button class="btn btn--primary" type="button" data-start-mode="training">Начать тренировку</button>
+          </article>
+
+          <article class="mode-card mode-card--exam">
+            <div class="mode-top">
+              <span class="mode-badge">35 минут</span>
+              <span class="mode-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M12 7.5V12l3 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="mode-name">Пробная контрольная</h3>
+            <p class="mode-desc">Проверь себя в условиях, близких к настоящей работе: без подсказок и с ограничением времени.</p>
+            <ul class="mode-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.1L19 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                32 вопроса за 35 минут
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.1L19 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                без подсказок во время работы
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.1L19 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                результат и разбор — в конце
+              </li>
+            </ul>
+            <button class="btn btn--secondary" type="button" data-start-mode="exam">Начать контрольную</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container" aria-labelledby="rules-title">
+        <div class="section-head">
+          <h2 id="rules-title">Шпаргалка перед стартом</h2>
+          <p class="section-note">Коротко по всему материалу до с. 110. Если что-то подзабылось — загляни сюда.</p>
+        </div>
+        <div class="rules-grid">
+          <article class="rule-card">
+            <span class="rule-num">01</span>
+            <h3>Движение</h3>
+            <p><span class="formula">v = s / t</span><br><span class="formula">a = (v − v₀) / t</span><br><span class="formula">v = v₀ + at</span></p>
+            <p>Скорость измеряют в м/с, ускорение — в м/с².</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-num">02</span>
+            <h3>Масса и плотность</h3>
+            <p><span class="formula">ρ = m / V</span><br><span class="formula">m = ρV; V = m / ρ</span></p>
+            <p>1 г/см³ = 1000 кг/м³. Масса — мера инертности тела.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-num">03</span>
+            <h3>Силы</h3>
+            <p><span class="formula">F<sub>тяж</sub> = gm; P = gm</span><br><span class="formula">F<sub>упр</sub> = kΔl</span></p>
+            <p>Равнодействующая: <span class="formula">R = F₁ + F₂</span> или <span class="formula">R = |F₁ − F₂|</span>.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-num">04</span>
+            <h3>Трение</h3>
+            <p>Причины трения — шероховатость поверхностей и притяжение молекул. Пока тело не сдвинулось, сила трения покоя равна приложенной силе и направлена против неё.</p>
+            <p>Трение качения меньше трения скольжения.</p>
+          </article>
+        </div>
+        <aside class="tip">
+          <span class="tip-mark" aria-hidden="true">!</span>
+          <p><strong>Не путай массу и вес.</strong> Масса — мера инертности, она не меняется на Луне. Вес — сила, с которой тело давит на опору или тянет подвес; на Луне он меньше. В невесомости вес равен нулю, хотя сила тяжести действует.</p>
+        </aside>
+      </section>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="screen quiz-screen" id="screen-quiz" aria-label="Вопросы теста" hidden>
+      <div class="quiz-wrap">
+        <div class="quiz-top">
+          <button class="btn btn--ghost" type="button" id="exit-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M19 12H5m0 0 5-5m-5 5 5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            К началу
+          </button>
+          <div class="quiz-top-right">
+            <span class="mode-chip" id="mode-chip">Тренировка</span>
+            <span class="answered-pill" id="answered-pill" hidden>Отвечено: 0 из 32</span>
+            <span class="timer-pill" id="timer-pill" hidden>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M12 7.5V12l3 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="timer-text">35:00</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="question-meta">
+          <span id="question-counter">Вопрос 1 из 32</span>
+          <span id="mode-hint">без таймера</span>
+        </div>
+        <div class="progress-track" id="progress-track" role="progressbar" aria-label="Продвижение по тесту" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <article class="question-card" id="question-card">
+          <div class="question-head">
+            <span class="topic-chip" id="topic-chip">Трение покоя</span>
+            <span class="question-number" id="question-number">01 / 32</span>
+          </div>
+          <h2 id="question-title" tabindex="-1"></h2>
+          <p class="question-text" id="question-text"></p>
+          <div class="question-figure" id="question-figure" hidden></div>
+          <div class="options" id="options" role="radiogroup" aria-labelledby="question-title"></div>
+
+          <div class="feedback" id="feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+
+          <div class="quiz-actions">
+            <button class="btn btn--secondary" type="button" id="prev-btn" hidden>← Назад</button>
+            <button class="btn btn--primary" type="button" id="check-btn" disabled>Проверить ответ</button>
+            <button class="btn btn--primary" type="button" id="next-btn" hidden>Следующий вопрос →</button>
+            <button class="btn btn--primary" type="button" id="finish-btn" hidden>Завершить работу</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= RESULT ================= -->
+    <section class="screen result-screen" id="screen-result" aria-label="Результат теста" hidden>
+      <div class="result-wrap">
+        <div class="result-hero">
+          <div class="score-ring" id="score-ring" aria-hidden="true">
+            <div class="score-inner">
+              <span class="score-value" id="score-value">0%</span>
+              <span class="score-label">результат</span>
+            </div>
+          </div>
+          <div class="result-copy">
+            <p class="result-eyebrow" id="result-eyebrow">Тренировка завершена</p>
+            <h1 class="result-title" id="result-title" tabindex="-1">Результат</h1>
+            <p class="result-text" id="result-text"></p>
+            <p class="result-note" id="result-note" hidden></p>
+            <div class="result-stats">
+              <div class="stat">
+                <span class="stat-label">Верно</span>
+                <strong id="stat-correct">0 из 32</strong>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Ошибок</span>
+                <strong id="stat-wrong">0</strong>
+              </div>
+              <div class="stat" id="stat-skipped-wrap" hidden>
+                <span class="stat-label">Без ответа</span>
+                <strong id="stat-skipped">0</strong>
+              </div>
+            </div>
+            <div class="result-actions">
+              <button class="btn btn--primary" type="button" id="review-mistakes-btn" hidden>Проработать ошибки</button>
+              <button class="btn btn--secondary" type="button" id="retry-btn">Пройти ещё раз</button>
+              <button class="btn btn--ghost" type="button" id="home-btn">К выбору режима</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="review-section" aria-labelledby="review-title">
+          <div class="review-head">
+            <div>
+              <h2 id="review-title">Разбор ответов</h2>
+              <p>Ошибочные вопросы раскрыты сразу. Верные тоже можно открыть и проверить себя.</p>
+            </div>
+            <div class="review-tabs" id="review-tabs" role="group" aria-label="Фильтр разбора">
+              <button class="review-tab" type="button" id="review-all-btn" aria-pressed="true">Все вопросы</button>
+              <button class="review-tab" type="button" id="review-errors-btn" aria-pressed="false">Только ошибки</button>
+            </div>
+          </div>
+          <div id="review-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Подготовка к контрольной по физике · 7 класс</p>
+      <p class="footer-source">По учебнику И. М. Перышкина, А. И. Иванова · § 1–33, с. 1–110</p>
+    </div>
+  </footer>
+
+  <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <form class="confirm-panel" method="dialog">
+      <span class="confirm-eyebrow">Подтверждение</span>
+      <h2 id="confirm-title">Завершить работу?</h2>
+      <p id="confirm-text"></p>
+      <div class="confirm-actions">
+        <button class="btn btn--secondary" type="submit" value="cancel" id="confirm-cancel">Отмена</button>
+        <button class="btn btn--primary" type="submit" value="confirm" id="confirm-ok">Завершить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="sr-only" id="sr-status" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ---------- Content ---------- */
+
+      const QUESTION_BANK = [
+        {
+          id: "physical-phenomenon",
+          topic: "Введение",
+          title: "Физическое явление",
+          text: "Какое явление относится к физическим?",
+          options: [
+            { id: "a", text: "Испарение воды.", correct: true },
+            { id: "b", text: "Горение дров.", correct: false },
+            { id: "c", text: "Фотосинтез в листьях.", correct: false },
+            { id: "d", text: "Ржавление железа.", correct: false }
+          ],
+          explanation: "Физические явления не сопровождаются превращением одних веществ в другие. Испарение воды — пример физического явления. Горение, ржавление и фотосинтез связаны с химическими превращениями."
+        },
+        {
+          id: "physical-quantity",
+          topic: "Введение",
+          title: "Физическая величина",
+          text: "Что из перечисленного является физической величиной?",
+          options: [
+            { id: "a", text: "Скорость.", correct: true },
+            { id: "b", text: "Метр.", correct: false },
+            { id: "c", text: "Секунда.", correct: false },
+            { id: "d", text: "Линейка.", correct: false }
+          ],
+          explanation: "Физическая величина — это свойство, которое можно измерить и выразить числом с единицей. Скорость — физическая величина. Метр и секунда — единицы, а линейка — прибор."
+        },
+        {
+          id: "division-value-2",
+          topic: "Введение",
+          title: "Цена деления мензурки",
+          text: "На шкале мензурки между отметками 40 мл и 60 мл находятся 5 делений. Какова цена деления?",
+          options: [
+            { id: "a", text: "4 мл.", correct: true },
+            { id: "b", text: "2 мл.", correct: false },
+            { id: "c", text: "5 мл.", correct: false },
+            { id: "d", text: "20 мл.", correct: false }
+          ],
+          explanation: "Цена деления = (60 − 40) : 5 = 4 мл. Значит, каждое деление соответствует 4 мл."
+        },
+        {
+          id: "si-volume",
+          topic: "Введение",
+          title: "Единица объёма в СИ",
+          text: "В каких единицах в Международной системе единиц (СИ) измеряют объём?",
+          options: [
+            { id: "a", text: "В кубических метрах (м³).", correct: true },
+            { id: "b", text: "В литрах (л).", correct: false },
+            { id: "c", text: "В квадратных метрах (м²).", correct: false },
+            { id: "d", text: "В килограммах (кг).", correct: false }
+          ],
+          explanation: "В СИ объём измеряют в кубических метрах (м³). Литр — удобная, но не основная единица: 1 л = 0,001 м³."
+        },
+        {
+          id: "experiment-vs-observation",
+          topic: "Введение",
+          title: "Опыт и наблюдение",
+          text: "Чем научный опыт отличается от наблюдения?",
+          options: [
+            { id: "a", text: "В опыте условия специально изменяют, чтобы выяснить зависимость.", correct: true },
+            { id: "b", text: "Опыт не требует измерений.", correct: false },
+            { id: "c", text: "Наблюдение всегда точнее опыта.", correct: false },
+            { id: "d", text: "Опыт проводят только с космическими телами.", correct: false }
+          ],
+          explanation: "Наблюдение — это изучение явления в обычных условиях. В опыте (эксперименте) условия специально воспроизводят и изменяют, а результаты измеряют. Это помогает установить причинно-следственные связи."
+        },
+        {
+          id: "diffusion-definition",
+          topic: "Строение вещества",
+          title: "Диффузия",
+          text: "Что называют диффузией?",
+          options: [
+            { id: "a", text: "Взаимное проникновение молекул одного вещества между молекулами другого.", correct: true },
+            { id: "b", text: "Движение тела по инерции.", correct: false },
+            { id: "c", text: "Притяжение всех тел к Земле.", correct: false },
+            { id: "d", text: "Изменение формы тела при деформации.", correct: false }
+          ],
+          explanation: "Диффузия — взаимное проникновение молекул соприкасающихся веществ. Она происходит в газах, жидкостях и твёрдых телах; при повышении температуры молекулы движутся быстрее, и диффузия идёт быстрее."
+        },
+        {
+          id: "diffusion-temperature",
+          topic: "Строение вещества",
+          title: "Диффузия и температура",
+          text: "Как изменится скорость диффузии, если повысить температуру веществ?",
+          options: [
+            { id: "a", text: "Увеличится: молекулы будут двигаться быстрее.", correct: true },
+            { id: "b", text: "Уменьшится: молекулы будут двигаться медленнее.", correct: false },
+            { id: "c", text: "Не изменится: температура не влияет на движение молекул.", correct: false },
+            { id: "d", text: "Диффузия прекратится.", correct: false }
+          ],
+          explanation: "При нагревании молекулы движутся быстрее, поэтому взаимное проникновение веществ ускоряется. Это хорошо заметно, например, при заваривании чая."
+        },
+        {
+          id: "brownian-cause",
+          topic: "Строение вещества",
+          title: "Причина броуновского движения",
+          text: "Что является причиной броуновского движения?",
+          options: [
+            { id: "a", text: "Беспорядочные удары молекул жидкости или газа о частицу.", correct: true },
+            { id: "b", text: "Притяжение частицы к Земле.", correct: false },
+            { id: "c", text: "Магнитное поле Земли.", correct: false },
+            { id: "d", text: "Разность температур в сосуде.", correct: false }
+          ],
+          explanation: "Броуновская частица очень мала, и удары о неё молекул жидкости или газа не уравновешиваются. Из-за этого частица беспорядочно движется. Это доказывает, что молекулы движутся непрерывно и хаотично."
+        },
+        {
+          id: "gas-compressibility",
+          topic: "Строение вещества",
+          title: "Почему газ сжимается",
+          text: "Почему газы легко сжимаются?",
+          options: [
+            { id: "a", text: "Расстояния между молекулами газа намного больше самих молекул.", correct: true },
+            { id: "b", text: "Молекулы газа очень маленькие по сравнению с молекулами жидкости.", correct: false },
+            { id: "c", text: "Молекулы газа совсем не взаимодействуют друг с другом.", correct: false },
+            { id: "d", text: "Газ не состоит из молекул.", correct: false }
+          ],
+          explanation: "В газах молекулы находятся далеко друг от друга, а притяжение между ними слабое. При сжатии промежутки между молекулами уменьшаются. В жидкостях и твёрдых телах расстояния между молекулами значительно меньше."
+        },
+        {
+          id: "path-definition",
+          topic: "Движение",
+          title: "Путь и траектория",
+          text: "Что называют путём?",
+          options: [
+            { id: "a", text: "Длину траектории, по которой движется тело.", correct: true },
+            { id: "b", text: "Линию, по которой движется тело.", correct: false },
+            { id: "c", text: "Время движения тела.", correct: false },
+            { id: "d", text: "Скорость тела в данный момент.", correct: false }
+          ],
+          explanation: "Траектория — это линия, по которой движется тело. Путь — длина этой линии. Путь измеряют в метрах; он не зависит от того, в какую сторону движется тело."
+        },
+        {
+          id: "uniform-motion",
+          topic: "Движение",
+          title: "Равномерное движение",
+          text: "Какое движение называют равномерным?",
+          options: [
+            { id: "a", text: "Тело за любые равные промежутки времени проходит одинаковые пути.", correct: true },
+            { id: "b", text: "Тело за равные промежутки времени проходит разные пути.", correct: false },
+            { id: "c", text: "Тело обязательно движется по окружности.", correct: false },
+            { id: "d", text: "Скорость тела всё время увеличивается.", correct: false }
+          ],
+          explanation: "При равномерном движении скорость тела постоянна, а за любые равные промежутки времени тело проходит одинаковые пути. График зависимости пути от времени — прямая линия."
+        },
+        {
+          id: "speed-apply",
+          topic: "Движение",
+          title: "Путь за полчаса",
+          text: "Скорость самолёта 900 км/ч. Какой путь он пролетит за 30 минут равномерного движения?",
+          options: [
+            { id: "a", text: "450 км.", correct: true },
+            { id: "b", text: "27000 км.", correct: false },
+            { id: "c", text: "15 км.", correct: false },
+            { id: "d", text: "900 км.", correct: false }
+          ],
+          explanation: "30 минут = 0,5 ч. При равномерном движении s = vt = 900 км/ч · 0,5 ч = 450 км."
+        },
+        {
+          id: "braking-acceleration",
+          topic: "Движение",
+          title: "Торможение",
+          text: "Автомобиль движется прямолинейно равноускоренно. За 6 с его скорость уменьшилась с 20 до 8 м/с. Чему равен модуль ускорения и как оно направлено?",
+          options: [
+            { id: "a", text: "2 м/с², против скорости.", correct: true },
+            { id: "b", text: "2 м/с², в сторону скорости.", correct: false },
+            { id: "c", text: "12 м/с², против скорости.", correct: false },
+            { id: "d", text: "0,5 м/с², против скорости.", correct: false }
+          ],
+          explanation: "Модуль ускорения: a = |v − v₀| / t = |8 − 20| / 6 = 2 м/с². Скорость уменьшается, поэтому ускорение направлено против скорости."
+        },
+        {
+          id: "negative-acceleration",
+          topic: "Движение",
+          title: "Отрицательное ускорение",
+          text: "Что означает отрицательное ускорение при прямолинейном равноускоренном движении?",
+          options: [
+            { id: "a", text: "Скорость тела уменьшается, а ускорение направлено против скорости.", correct: true },
+            { id: "b", text: "Скорость тела увеличивается, а ускорение направлено вдоль скорости.", correct: false },
+            { id: "c", text: "Тело движется равномерно.", correct: false },
+            { id: "d", text: "Тело обязательно движется назад.", correct: false }
+          ],
+          explanation: "При прямолинейном движении знак ускорения показывает, как меняется скорость: положительное — скорость растёт, отрицательное — уменьшается. Отрицательное ускорение направлено против скорости, но тело может продолжать двигаться в ту же сторону."
+        },
+        {
+          id: "inertia-bus",
+          topic: "Инерция и масса",
+          title: "Почему пассажир наклоняется",
+          text: "Автобус резко затормозил. Почему пассажиры наклоняются вперёд?",
+          options: [
+            { id: "a", text: "Они продолжают двигаться по инерции, сохраняя прежнюю скорость.", correct: true },
+            { id: "b", text: "На них действует сила, направленная вперёд.", correct: false },
+            { id: "c", text: "Их масса резко уменьшается.", correct: false },
+            { id: "d", text: "Они притягиваются к лобовому стеклу.", correct: false }
+          ],
+          explanation: "При торможении автобус быстро уменьшает скорость, а пассажиры по инерции продолжают двигаться с прежней скоростью и наклоняются вперёд. Инерция — явление сохранения скорости тела при отсутствии действия на него других тел."
+        },
+        {
+          id: "mass-inertia-compare",
+          topic: "Инерция и масса",
+          title: "Кого труднее остановить",
+          text: "Два тела массами 2 кг и 5 кг движутся с одинаковой скоростью. Какое тело труднее остановить и почему?",
+          options: [
+            { id: "a", text: "Тело массой 5 кг: у него больше инертность.", correct: true },
+            { id: "b", text: "Тело массой 2 кг: у него меньше масса.", correct: false },
+            { id: "c", text: "Оба одинаково: скорость у них одинаковая.", correct: false },
+            { id: "d", text: "Труднее остановить то, у которого больше объём, а масса не важна.", correct: false }
+          ],
+          explanation: "Масса — мера инертности тела. Чем больше масса, тем сильнее тело сопротивляется изменению своей скорости, поэтому тело массой 5 кг остановить труднее."
+        },
+        {
+          id: "density-unit-conversion",
+          topic: "Плотность",
+          title: "Плотность в г/см³",
+          text: "Плотность алюминия 2700 кг/м³. Вырази её в г/см³.",
+          options: [
+            { id: "a", text: "2,7 г/см³.", correct: true },
+            { id: "b", text: "27 г/см³.", correct: false },
+            { id: "c", text: "0,27 г/см³.", correct: false },
+            { id: "d", text: "270 г/см³.", correct: false }
+          ],
+          explanation: "1 кг/м³ = 0,001 г/см³, или 1000 кг/м³ = 1 г/см³. Поэтому 2700 кг/м³ : 1000 = 2,7 г/см³."
+        },
+        {
+          id: "volume-by-density",
+          topic: "Плотность",
+          title: "Объём алюминия",
+          text: "Масса алюминиевой детали 540 г. Плотность алюминия 2,7 г/см³. Какой объём занимает деталь?",
+          options: [
+            { id: "a", text: "200 см³.", correct: true },
+            { id: "b", text: "1458 см³.", correct: false },
+            { id: "c", text: "0,005 см³.", correct: false },
+            { id: "d", text: "54 см³.", correct: false }
+          ],
+          explanation: "V = m / ρ = 540 г : 2,7 г/см³ = 200 см³. В СИ это 0,0002 м³."
+        },
+        {
+          id: "mass-by-density",
+          topic: "Плотность",
+          title: "Масса из плотности",
+          text: "Плотность вещества 800 кг/м³. Какова масса 0,5 м³ этого вещества?",
+          options: [
+            { id: "a", text: "400 кг.", correct: true },
+            { id: "b", text: "1600 кг.", correct: false },
+            { id: "c", text: "0,000625 кг.", correct: false },
+            { id: "d", text: "200 кг.", correct: false }
+          ],
+          explanation: "Чтобы найти массу, нужно плотность умножить на объём: m = ρV = 800 кг/м³ · 0,5 м³ = 400 кг. Плотность и объём должны быть выражены в согласованных единицах."
+        },
+        {
+          id: "force-effects",
+          topic: "Силы",
+          title: "Что может сила",
+          text: "Что может произойти с телом под действием силы?",
+          options: [
+            { id: "a", text: "Измениться скорость тела или его форма.", correct: true },
+            { id: "b", text: "Измениться только масса тела.", correct: false },
+            { id: "c", text: "Измениться только плотность тела.", correct: false },
+            { id: "d", text: "Тело обязательно остановится.", correct: false }
+          ],
+          explanation: "Сила — мера взаимодействия тел. Под её действием тело может изменить скорость (например, разогнаться или остановиться) или деформироваться (сжаться, растянуться, изогнуться)."
+        },
+        {
+          id: "elastic-deformation",
+          topic: "Силы",
+          title: "Упругая деформация",
+          text: "Какую деформацию называют упругой?",
+          options: [
+            { id: "a", text: "Ту, которая исчезает после прекращения действия силы.", correct: true },
+            { id: "b", text: "Ту, которая сохраняется после прекращения действия силы.", correct: false },
+            { id: "c", text: "Ту, которая возникает только при нагревании.", correct: false },
+            { id: "d", text: "Ту, которая связана только с изменением массы.", correct: false }
+          ],
+          explanation: "Упругая деформация исчезает, когда сила перестаёт действовать: например, резинка возвращает форму. Пластическая деформация сохраняется (например, у пластилина)."
+        },
+        {
+          id: "hooke-force",
+          topic: "Силы",
+          title: "Сила упругости пружины",
+          text: "Жёсткость пружины 300 Н/м. Пружину растянули на 4 см. Чему равна сила упругости?",
+          options: [
+            { id: "a", text: "12 Н.", correct: true },
+            { id: "b", text: "7,5 Н.", correct: false },
+            { id: "c", text: "1200 Н.", correct: false },
+            { id: "d", text: "0,75 Н.", correct: false }
+          ],
+          explanation: "4 см = 0,04 м. По закону Гука Fупр = kΔl = 300 Н/м · 0,04 м = 12 Н. На зависимости силы упругости от деформации основано действие динамометра."
+        },
+        {
+          id: "weightlessness",
+          topic: "Силы",
+          title: "Невесомость",
+          text: "Космонавт находится на орбите в состоянии невесомости. Что это значит?",
+          options: [
+            { id: "a", text: "Он не давит на опору и не растягивает подвес, его вес равен нулю.", correct: true },
+            { id: "b", text: "На него не действует сила тяжести.", correct: false },
+            { id: "c", text: "Его масса равна нулю.", correct: false },
+            { id: "d", text: "Он обязательно покоится относительно Земли.", correct: false }
+          ],
+          explanation: "В состоянии невесомости вес тела равен нулю: тело не давит на опору и не растягивает подвес. Но масса тела сохраняется, а сила тяжести действует; именно она удерживает космонавта на орбите."
+        },
+        {
+          id: "moon-gravity",
+          topic: "Силы",
+          title: "Сила тяжести на Луне",
+          text: "На Луне ускорение свободного падения g ≈ 1,6 м/с². Чему равна сила тяжести, действующая на тело массой 10 кг?",
+          options: [
+            { id: "a", text: "16 Н.", correct: true },
+            { id: "b", text: "100 Н.", correct: false },
+            { id: "c", text: "10 Н.", correct: false },
+            { id: "d", text: "1,6 Н.", correct: false }
+          ],
+          explanation: "Fтяж = gm = 1,6 · 10 = 16 Н. На Земле при g ≈ 10 м/с² эта же сила была бы около 100 Н. Масса тела при этом не меняется."
+        },
+        {
+          id: "resultant-same-direction",
+          topic: "Силы",
+          title: "Равнодействующая в одну сторону",
+          text: "На тело вдоль одной прямой действуют силы 3 Н и 5 Н, направленные в одну сторону. Чему равна их равнодействующая?",
+          options: [
+            { id: "a", text: "8 Н, в ту же сторону.", correct: true },
+            { id: "b", text: "2 Н, в сторону большей силы.", correct: false },
+            { id: "c", text: "8 Н, в противоположную сторону.", correct: false },
+            { id: "d", text: "2 Н, в сторону меньшей силы.", correct: false }
+          ],
+          explanation: "Силы направлены в одну сторону, поэтому их равнодействующая равна сумме модулей: R = 3 + 5 = 8 Н. Она направлена в ту же сторону."
+        },
+        {
+          id: "friction-direction",
+          topic: "Трение",
+          title: "Куда направлено трение",
+          text: "Брусок скользит вправо по столу. Куда направлена сила трения скольжения?",
+          options: [
+            { id: "a", text: "Влево, против движения.", correct: true },
+            { id: "b", text: "Вправо, по движению.", correct: false },
+            { id: "c", text: "Вверх, перпендикулярно столу.", correct: false },
+            { id: "d", text: "Сила трения не действует, потому что брусок движется.", correct: false }
+          ],
+          explanation: "Сила трения скольжения направлена против скорости движения тела, поэтому при движении бруска вправо она направлена влево."
+        },
+        {
+          id: "friction-cause",
+          topic: "Трение",
+          title: "Почему возникает трение",
+          text: "Что является причиной трения даже у хорошо отполированных поверхностей?",
+          options: [
+            { id: "a", text: "Притяжение молекул соприкасающихся тел.", correct: true },
+            { id: "b", text: "Только шероховатости, которые у полированных поверхностей отсутствуют.", correct: false },
+            { id: "c", text: "Только сила тяжести.", correct: false },
+            { id: "d", text: "Только давление воздуха.", correct: false }
+          ],
+          explanation: "У любых поверхностей есть неровности, но у хорошо отполированных их роль меньше. Когда молекулы двух тел подходят очень близко, между ними действует притяжение. Поэтому трение существует и у гладких поверхностей."
+        },
+        {
+          id: "incline-friction-direction",
+          topic: "Трение",
+          title: "Телефон на наклонной обложке",
+          text: "Телефон лежит на наклонной обложке книги и не соскальзывает. Куда направлена сила трения покоя, действующая на телефон?",
+          figure: "q4-incline",
+          options: [
+            { id: "a", text: "Вдоль обложки вверх.", correct: true },
+            { id: "b", text: "Вдоль обложки вниз.", correct: false },
+            { id: "c", text: "Перпендикулярно обложке.", correct: false },
+            { id: "d", text: "Сила трения покоя равна нулю.", correct: false }
+          ],
+          explanation: "Сила тяжести стремится сдвинуть телефон вниз вдоль наклонной обложки, поэтому сила трения покоя направлена вдоль неё вверх и удерживает телефон на месте. Если на обложку положить шероховатую ткань, максимальная сила трения покоя увеличится."
+        },
+        {
+          id: "static-friction-balance",
+          topic: "Трение",
+          title: "Трение покоя и приложенная сила",
+          text: "К неподвижному телу прикладывают горизонтальную силу, но оно не движется. Какое утверждение верно?",
+          options: [
+            { id: "a", text: "Сила трения покоя равна приложенной силе по модулю и направлена против неё.", correct: true },
+            { id: "b", text: "Сила трения покоя всегда равна силе тяжести.", correct: false },
+            { id: "c", text: "Сила трения покоя равна нулю, раз тело не движется.", correct: false },
+            { id: "d", text: "Сила трения покоя меньше приложенной силы.", correct: false }
+          ],
+          explanation: "Пока тело остаётся неподвижным, сила трения покоя уравновешивает приложенную силу. По мере увеличения внешней силы она растёт, пока не достигнет максимального значения. Если внешняя сила его превысит, тело сдвинется."
+        },
+        {
+          id: "static-vs-sliding",
+          topic: "Трение",
+          title: "Максимальное трение покоя",
+          text: "Как обычно соотносятся максимальная сила трения покоя и сила трения скольжения при прочих равных условиях?",
+          options: [
+            { id: "a", text: "Максимальная сила трения покоя больше силы трения скольжения.", correct: true },
+            { id: "b", text: "Максимальная сила трения покоя меньше силы трения скольжения.", correct: false },
+            { id: "c", text: "Они всегда равны.", correct: false },
+            { id: "d", text: "Сила трения скольжения всегда больше максимальной силы трения покоя.", correct: false }
+          ],
+          explanation: "Обычно максимальная сила трения покоя немного больше силы трения скольжения. Поэтому тело легче удерживать неподвижным, чем равномерно тащить после начала движения. Трение качения, в свою очередь, меньше трения скольжения."
+        },
+        {
+          id: "increase-friction-sand",
+          topic: "Трение",
+          title: "Песок на льду",
+          text: "Обледеневшую дорожку посыпают песком. Почему ноги перестают скользить?",
+          options: [
+            { id: "a", text: "Песок увеличивает шероховатость поверхности, и сила трения возрастает.", correct: true },
+            { id: "b", text: "Песок уменьшает силу тяжести.", correct: false },
+            { id: "c", text: "Песок уменьшает массу человека.", correct: false },
+            { id: "d", text: "Песок смазывает лёд и уменьшает трение.", correct: false }
+          ],
+          explanation: "Песчинки создают неровности и увеличивают шероховатость, поэтому сила трения между подошвой и дорожкой становится больше. Это один из способов увеличить трение."
+        },
+        {
+          id: "reduce-friction-bearings",
+          topic: "Трение",
+          title: "Подшипники и смазка",
+          text: "Почему в механизмах применяют смазку и подшипники?",
+          options: [
+            { id: "a", text: "Они уменьшают трение: смазка разделяет поверхности, а подшипники заменяют скольжение качением.", correct: true },
+            { id: "b", text: "Они увеличивают силу тяжести деталей.", correct: false },
+            { id: "c", text: "Они увеличивают трение, чтобы детали не двигались.", correct: false },
+            { id: "d", text: "Они уменьшают массу всех деталей.", correct: false }
+          ],
+          explanation: "Смазка разделяет трущиеся поверхности слоем жидкости и уменьшает трение. Подшипники заменяют трение скольжения трением качения, которое при прочих равных условиях меньше."
+        }
+      ];
+
+      const MODES = {
+        training: {
+          label: "Тренировка",
+          instant: true,
+          timeLimit: null
+        },
+        exam: {
+          label: "Пробная контрольная",
+          instant: false,
+          timeLimit: 35 * 60
+        }
+      };
+
+      const LETTERS = ["А", "Б", "В", "Г", "Д", "Е"];
+      const ICONS = {
+        check: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.1L19 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        x: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
+        info: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.5v5.2M12 7.4v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+        tinyCheck: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.1L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        tinyX: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+      };
+
+      const SVG_FIGURES = {
+        "q2-cabinet": `
+          <svg viewBox="0 0 560 190" role="img" aria-label="Шкаф стоит на полу. Вправо на него действует сила 40 ньютонов.">
+            <defs>
+              <marker id="q2Arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M0 0 10 5 0 10Z" fill="#d9773f"/>
+              </marker>
+            </defs>
+            <rect x="28" y="154" width="504" height="15" rx="7.5" fill="#d8cebb"/>
+            <rect x="36" y="148" width="488" height="7" rx="3.5" fill="#c9bda7"/>
+            <rect x="220" y="58" width="122" height="96" rx="10" fill="#155e58"/>
+            <rect x="214" y="52" width="134" height="11" rx="5.5" fill="#0c423e"/>
+            <rect x="232" y="78" width="45" height="66" rx="5" fill="#1d6e67" stroke="#63a7a1" stroke-opacity=".35"/>
+            <rect x="285" y="78" width="45" height="66" rx="5" fill="#1d6e67" stroke="#63a7a1" stroke-opacity=".35"/>
+            <circle cx="271" cy="112" r="3.4" fill="#f1c96b"/>
+            <circle cx="291" cy="112" r="3.4" fill="#f1c96b"/>
+            <path d="M374 105h104" stroke="#d9773f" stroke-width="5" stroke-linecap="round" marker-end="url(#q2Arrow)"/>
+            <text x="426" y="80" text-anchor="middle" class="svg-label orange">F = 40 Н</text>
+          </svg>
+        `,
+        "q4-incline": `
+          <svg viewBox="0 0 560 225" role="img" aria-label="Телефон лежит на наклонной обложке книги и не соскальзывает.">
+            <rect x="28" y="183" width="504" height="14" rx="7" fill="#d8cebb"/>
+            <path d="M92 183h376V74Z" fill="#ede4d2"/>
+            <path d="M92 183 468 74" stroke="#b39d7f" stroke-width="5" stroke-linecap="round"/>
+            <g transform="translate(292 119) rotate(-16.4)">
+              <rect x="-42" y="-19" width="84" height="36" rx="8" fill="#155e58"/>
+              <rect x="-35" y="-12" width="70" height="22" rx="4" fill="#f7f2e7"/>
+              <path d="M-9-17h18" stroke="#63a7a1" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M-42 17h84" stroke="#d9773f" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+            </g>
+            <text x="119" y="165" class="svg-small">обложка</text>
+          </svg>
+        `,
+        "q5-conveyor": `
+          <svg viewBox="0 0 560 225" role="img" aria-label="Чемодан лежит на наклонной ленте транспортёра, которая поднимает его вверх.">
+            <defs>
+              <marker id="q5Arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M0 0 10 5 0 10Z" fill="#d9773f"/>
+              </marker>
+            </defs>
+            <path d="M108 170 450 72" stroke="#155e58" stroke-width="36" stroke-linecap="round"/>
+            <path d="M108 170 450 72" stroke="#2b7d75" stroke-width="19" stroke-linecap="round"/>
+            <circle cx="108" cy="170" r="21" fill="#efc766" stroke="#0c423e" stroke-width="4"/>
+            <circle cx="450" cy="72" r="21" fill="#efc766" stroke="#0c423e" stroke-width="4"/>
+            <circle cx="108" cy="170" r="6" fill="#0c423e"/>
+            <circle cx="450" cy="72" r="6" fill="#0c423e"/>
+            <g transform="translate(279 121) rotate(-16.8)">
+              <path d="M-15-48v-13a10 10 0 0 1 10-10h10a10 10 0 0 1 10 10v13" fill="none" stroke="#a94f20" stroke-width="6" stroke-linecap="round"/>
+              <rect x="-45" y="-49" width="90" height="68" rx="10" fill="#d9773f"/>
+              <path d="M-23-48v66M23-48v66" stroke="#a94f20" stroke-width="3" stroke-linecap="round"/>
+              <path d="M-45-19h90" stroke="#f1c96b" stroke-width="3" opacity=".8"/>
+            </g>
+            <path d="M480 94h34" stroke="#d9773f" stroke-width="4" stroke-linecap="round" marker-end="url(#q5Arrow)"/>
+            <text x="497" y="78" text-anchor="middle" class="svg-small">вверх</text>
+          </svg>
+        `
+      };
+
+      /* ---------- Helpers ---------- */
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+
+      const screens = {
+        start: $("#screen-start"),
+        quiz: $("#screen-quiz"),
+        result: $("#screen-result")
+      };
+
+      const ui = {
+        brandHome: $("#brand-home"),
+        exitBtn: $("#exit-btn"),
+        modeChip: $("#mode-chip"),
+        answeredPill: $("#answered-pill"),
+        timerPill: $("#timer-pill"),
+        timerText: $("#timer-text"),
+        questionCounter: $("#question-counter"),
+        modeHint: $("#mode-hint"),
+        progressTrack: $("#progress-track"),
+        progressFill: $("#progress-fill"),
+        questionCard: $("#question-card"),
+        topicChip: $("#topic-chip"),
+        questionNumber: $("#question-number"),
+        questionTitle: $("#question-title"),
+        questionText: $("#question-text"),
+        questionFigure: $("#question-figure"),
+        options: $("#options"),
+        feedback: $("#feedback"),
+        prevBtn: $("#prev-btn"),
+        checkBtn: $("#check-btn"),
+        nextBtn: $("#next-btn"),
+        finishBtn: $("#finish-btn"),
+        scoreRing: $("#score-ring"),
+        scoreValue: $("#score-value"),
+        resultEyebrow: $("#result-eyebrow"),
+        resultTitle: $("#result-title"),
+        resultText: $("#result-text"),
+        resultNote: $("#result-note"),
+        statCorrect: $("#stat-correct"),
+        statWrong: $("#stat-wrong"),
+        statSkippedWrap: $("#stat-skipped-wrap"),
+        statSkipped: $("#stat-skipped"),
+        reviewMistakesBtn: $("#review-mistakes-btn"),
+        retryBtn: $("#retry-btn"),
+        homeBtn: $("#home-btn"),
+        reviewAllBtn: $("#review-all-btn"),
+        reviewErrorsBtn: $("#review-errors-btn"),
+        reviewTabs: $("#review-tabs"),
+        reviewList: $("#review-list"),
+        srStatus: $("#sr-status"),
+        startTitle: $("#start-title"),
+        confirmDialog: $("#confirm-dialog"),
+        confirmTitle: $("#confirm-title"),
+        confirmText: $("#confirm-text"),
+        confirmOk: $("#confirm-ok"),
+        confirmCancel: $("#confirm-cancel")
+      };
+
+      const state = {
+        screen: "start",
+        session: null,
+        result: null,
+        resultFilter: "all"
+      };
+
+      const STORAGE_KEY = "physicsQuizState";
+      const STORAGE_VERSION = 1;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[char]));
+      }
+
+      function shuffle(items) {
+        const copy = [...items];
+        for (let i = copy.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function plural(n, one, few, many) {
+        const n10 = n % 10;
+        const n100 = n % 100;
+        if (n10 === 1 && n100 !== 11) return one;
+        if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+        return many;
+      }
+
+      function formatTime(totalSeconds) {
+        const safe = Math.max(0, Math.ceil(totalSeconds));
+        const minutes = Math.floor(safe / 60);
+        const seconds = safe % 60;
+        return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+      }
+
+      function currentQuestion() {
+        return state.session ? state.session.questions[state.session.index] : null;
+      }
+
+      function scrollToTop() {
+        window.scrollTo({
+          top: 0,
+          behavior: reduceMotion.matches ? "auto" : "smooth"
+        });
+      }
+
+      function focusElement(element) {
+        if (!element) return;
+        window.requestAnimationFrame(() => {
+          element.focus({ preventScroll: true });
+        });
+      }
+
+      function showScreen(name) {
+        state.screen = name;
+        Object.entries(screens).forEach(([key, element]) => {
+          element.hidden = key !== name;
+        });
+      }
+
+      /* ---------- Saved progress ---------- */
+
+      function clearSavedState() {
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (error) {
+          // Storage may be unavailable in private mode. The quiz still works in memory.
+        }
+      }
+
+      function readSavedState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || parsed.version !== STORAGE_VERSION) {
+            clearSavedState();
+            return null;
+          }
+          return parsed;
+        } catch (error) {
+          clearSavedState();
+          return null;
+        }
+      }
+
+      function serializeSession(session) {
+        if (!session) return null;
+        return {
+          mode: session.mode,
+          questions: session.questions,
+          answers: Array.from(session.answers.entries()),
+          checked: Array.from(session.checked),
+          index: session.index,
+          context: session.context,
+          timeLimit: session.timeLimit,
+          deadline: session.deadline,
+          completed: session.completed,
+          startedAt: session.startedAt,
+          finishedAt: session.finishedAt
+        };
+      }
+
+      function restoreSession(data) {
+        if (!data || !MODES[data.mode] || !Array.isArray(data.questions) || data.questions.length === 0) {
+          return null;
+        }
+
+        const index = Number.isInteger(data.index) ? data.index : 0;
+        return {
+          mode: data.mode,
+          questions: data.questions,
+          answers: new Map(Array.isArray(data.answers) ? data.answers : []),
+          checked: new Set(Array.isArray(data.checked) ? data.checked : []),
+          index: Math.min(Math.max(index, 0), data.questions.length - 1),
+          context: data.context === "review" ? "review" : "full",
+          timeLimit: data.timeLimit,
+          deadline: typeof data.deadline === "number" ? data.deadline : null,
+          timerId: null,
+          completed: Boolean(data.completed),
+          startedAt: data.startedAt,
+          finishedAt: data.finishedAt
+        };
+      }
+
+      function serializeResult(result) {
+        if (!result) return null;
+        return {
+          mode: result.mode,
+          context: result.context,
+          questions: result.questions,
+          answers: Array.from(result.answers.entries()),
+          questionIds: result.questionIds,
+          correctCount: result.correctCount,
+          total: result.total,
+          percent: result.percent,
+          reason: result.reason
+        };
+      }
+
+      function restoreResult(data) {
+        if (!data || !MODES[data.mode] || !Array.isArray(data.questions) || data.questions.length === 0) {
+          return null;
+        }
+        return {
+          mode: data.mode,
+          context: data.context === "review" ? "review" : "full",
+          questions: data.questions,
+          answers: new Map(Array.isArray(data.answers) ? data.answers : []),
+          questionIds: Array.isArray(data.questionIds)
+            ? data.questionIds
+            : data.questions.map((question) => question.id),
+          correctCount: Number.isFinite(data.correctCount) ? data.correctCount : 0,
+          total: Number.isFinite(data.total) ? data.total : data.questions.length,
+          percent: Number.isFinite(data.percent) ? data.percent : 0,
+          reason: data.reason === "timeout" ? "timeout" : "finished"
+        };
+      }
+
+      function saveProgress() {
+        try {
+          if (state.screen === "start") {
+            clearSavedState();
+            return;
+          }
+          if (!state.session) return;
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            version: STORAGE_VERSION,
+            screen: state.screen,
+            session: serializeSession(state.session),
+            result: serializeResult(state.result)
+          }));
+        } catch (error) {
+          // Storage may be unavailable in private mode. The quiz still works in memory.
+        }
+      }
+
+      function restoreProgress() {
+        const saved = readSavedState();
+        if (!saved) {
+          showScreen("start");
+          return;
+        }
+
+        const session = restoreSession(saved.session);
+        if (!session) {
+          clearSavedState();
+          showScreen("start");
+          return;
+        }
+
+        state.session = session;
+        state.result = saved.result ? restoreResult(saved.result) : null;
+        state.resultFilter = "all";
+
+        if (saved.screen === "result" && state.result) {
+          showScreen("result");
+          renderResult();
+          focusElement(ui.resultTitle);
+          return;
+        }
+
+        if (session.completed) {
+          clearSavedState();
+          state.session = null;
+          state.result = null;
+          showScreen("start");
+          return;
+        }
+
+        showScreen("quiz");
+        renderQuestion();
+        if (session.mode === "exam") {
+          startTimer();
+        }
+        if (state.screen === "quiz") {
+          focusElement(ui.questionTitle);
+        }
+      }
+
+      /* ---------- Dialog ---------- */
+
+      let dialogOpen = false;
+
+      function askConfirm({ title, text, confirmLabel = "Продолжить", cancelLabel = "Отмена", danger = false }) {
+        if (dialogOpen) return Promise.resolve(false);
+
+        return new Promise((resolve) => {
+          ui.confirmTitle.textContent = title;
+          ui.confirmText.textContent = text;
+          ui.confirmOk.textContent = confirmLabel;
+          ui.confirmCancel.textContent = cancelLabel;
+          ui.confirmOk.classList.toggle("btn--danger", danger);
+          ui.confirmOk.classList.toggle("btn--primary", !danger);
+          ui.confirmDialog.returnValue = "";
+          dialogOpen = true;
+          document.body.classList.add("dialog-open");
+
+          const onClose = () => {
+            ui.confirmDialog.removeEventListener("close", onClose);
+            dialogOpen = false;
+            document.body.classList.remove("dialog-open");
+            resolve(ui.confirmDialog.returnValue === "confirm");
+          };
+
+          ui.confirmDialog.addEventListener("close", onClose);
+          ui.confirmDialog.showModal();
+          window.requestAnimationFrame(() => ui.confirmCancel.focus());
+        });
+      }
+
+      function closeDialogSilently() {
+        if (ui.confirmDialog.open) {
+          ui.confirmDialog.close("cancel");
+        }
+      }
+
+      /* ---------- Timer ---------- */
+
+      function updateTimer() {
+        const session = state.session;
+        if (!session || session.mode !== "exam") return;
+
+        const secondsLeft = Math.max(0, Math.ceil((session.deadline - Date.now()) / 1000));
+        ui.timerText.textContent = formatTime(secondsLeft);
+        ui.timerPill.classList.toggle("is-low", secondsLeft <= 60);
+
+        if (secondsLeft <= 0) {
+          stopTimer();
+          completeQuiz("timeout");
+        }
+      }
+
+      function startTimer() {
+        const session = state.session;
+        if (!session || session.mode !== "exam" || session.timeLimit === null) return;
+
+        if (typeof session.deadline !== "number") {
+          session.deadline = Date.now() + session.timeLimit * 1000;
+        }
+
+        stopTimer();
+        updateTimer();
+        if (state.session === session && !session.completed) {
+          session.timerId = window.setInterval(updateTimer, 250);
+        }
+      }
+
+      function stopTimer() {
+        const session = state.session;
+        if (!session || session.timerId === null) return;
+        window.clearInterval(session.timerId);
+        session.timerId = null;
+      }
+
+      /* ---------- Quiz flow ---------- */
+
+      function buildQuestions(ids) {
+        let source;
+        if (Array.isArray(ids) && ids.length > 0) {
+          source = ids
+            .map((id) => QUESTION_BANK.find((question) => question.id === id))
+            .filter(Boolean);
+        } else {
+          source = QUESTION_BANK;
+        }
+
+        return source.map((question) => ({
+          ...question,
+          options: shuffle(question.options.map((option) => ({ ...option })))
+        }));
+      }
+
+      function startQuiz(mode, questionIds = null) {
+        if (!MODES[mode]) return;
+
+        closeDialogSilently();
+        stopTimer();
+
+        const details = MODES[mode];
+        const questions = buildQuestions(questionIds);
+
+        if (questions.length === 0) return;
+
+        state.result = null;
+        state.resultFilter = "all";
+        state.session = {
+          mode,
+          questions,
+          answers: new Map(),
+          checked: new Set(),
+          index: 0,
+          context: Array.isArray(questionIds) && questionIds.length > 0 ? "review" : "full",
+          timeLimit: details.timeLimit,
+          deadline: null,
+          timerId: null,
+          completed: false,
+          startedAt: Date.now(),
+          finishedAt: null
+        };
+
+        showScreen("quiz");
+        renderQuestion();
+        scrollToTop();
+
+        if (mode === "exam") {
+          startTimer();
+        }
+
+        saveProgress();
+        focusElement(ui.questionTitle);
+      }
+
+      function modeChipText(session) {
+        if (session.mode === "exam") return "Пробная контрольная";
+        if (session.context === "review") return "Работа над ошибками";
+        return "Тренировка";
+      }
+
+      function renderQuestion({ focusHeading = false } = {}) {
+        const session = state.session;
+        if (!session) return;
+
+        const question = currentQuestion();
+        const total = session.questions.length;
+        const isExam = session.mode === "exam";
+        const isLocked = !isExam && session.checked.has(question.id);
+        const selectedId = session.answers.get(question.id) || null;
+
+        ui.modeChip.textContent = modeChipText(session);
+        ui.modeChip.classList.toggle("mode-chip--exam", isExam);
+
+        ui.answeredPill.hidden = !isExam;
+        if (isExam) {
+          ui.answeredPill.textContent = `Отвечено: ${session.answers.size} из ${total}`;
+        }
+
+        ui.timerPill.hidden = !isExam;
+        ui.questionCounter.textContent = `Вопрос ${session.index + 1} из ${total}`;
+        ui.modeHint.textContent = isExam ? "35 минут · без подсказок" : "без таймера · с объяснениями";
+
+        const progress = Math.round(((session.index + 1) / total) * 100);
+        ui.progressFill.style.width = `${progress}%`;
+        ui.progressTrack.setAttribute("aria-valuenow", String(progress));
+
+        ui.topicChip.textContent = question.topic;
+        ui.questionNumber.textContent = `${String(session.index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+        ui.questionTitle.textContent = question.title;
+        ui.questionText.textContent = question.text;
+
+        const figureMarkup = question.figure && SVG_FIGURES[question.figure];
+        ui.questionFigure.hidden = !figureMarkup;
+        ui.questionFigure.innerHTML = figureMarkup || "";
+
+        ui.options.innerHTML = question.options.map((option, index) => {
+          const classes = ["option"];
+          if (option.id === selectedId) classes.push("is-selected");
+
+          if (isLocked) {
+            if (option.correct) classes.push("is-correct");
+            else if (option.id === selectedId) classes.push("is-wrong");
+          }
+
+          let status = "";
+          if (isLocked) {
+            if (option.correct) {
+              status = `${ICONS.check}<span class="sr-only">Верный ответ</span>`;
+            } else if (option.id === selectedId) {
+              status = `${ICONS.x}<span class="sr-only">Твой ответ, он неверный</span>`;
+            }
+          }
+
+          return `
+            <label class="${classes.join(" ")}" data-option-id="${escapeHtml(option.id)}">
+              <input type="radio"
+                     name="answer-${escapeHtml(question.id)}"
+                     value="${escapeHtml(option.id)}"
+                     ${option.id === selectedId ? "checked" : ""}
+                     ${isLocked ? "disabled" : ""}>
+              <span class="option-letter" aria-hidden="true">${LETTERS[index] || index + 1}</span>
+              <span class="option-text">${escapeHtml(option.text)}</span>
+              <span class="option-status">${status}</span>
+            </label>
+          `;
+        }).join("");
+
+        ui.options.classList.toggle("is-locked", isLocked);
+
+        if (isLocked) {
+          renderFeedback(question, selectedId);
+        } else {
+          ui.feedback.hidden = true;
+          ui.feedback.innerHTML = "";
+          ui.feedback.className = "feedback";
+        }
+
+        if (isExam) {
+          ui.prevBtn.hidden = false;
+          ui.prevBtn.disabled = session.index === 0;
+          ui.checkBtn.hidden = true;
+          ui.nextBtn.hidden = session.index === total - 1;
+          ui.nextBtn.textContent = "Далее →";
+          ui.finishBtn.hidden = session.index !== total - 1;
+        } else {
+          ui.prevBtn.hidden = true;
+          ui.finishBtn.hidden = true;
+
+          if (isLocked) {
+            ui.checkBtn.hidden = true;
+            ui.nextBtn.hidden = false;
+            ui.nextBtn.textContent = session.index === total - 1 ? "Показать результат" : "Следующий вопрос →";
+          } else {
+            ui.checkBtn.hidden = false;
+            ui.checkBtn.disabled = !selectedId;
+            ui.nextBtn.hidden = true;
+          }
+        }
+
+        ui.srStatus.textContent = `Вопрос ${session.index + 1} из ${total}. ${question.topic}. ${question.title}`;
+
+        if (focusHeading) {
+          focusElement(ui.questionTitle);
+        }
+      }
+
+      function renderFeedback(question, selectedId) {
+        const correctOption = question.options.find((option) => option.correct);
+        const wasCorrect = selectedId === correctOption.id;
+
+        ui.feedback.className = `feedback ${wasCorrect ? "feedback--correct" : "feedback--wrong"}`;
+        ui.feedback.innerHTML = `
+          <div class="feedback-icon" aria-hidden="true">${wasCorrect ? ICONS.check : ICONS.info}</div>
+          <div class="feedback-copy">
+            <h3>${wasCorrect ? "Верно!" : "Не совсем"}</h3>
+            ${wasCorrect ? "" : `<p class="feedback-answer">Правильный ответ: <strong>${escapeHtml(correctOption.text)}</strong></p>`}
+            <p class="feedback-explain">${escapeHtml(question.explanation)}</p>
+          </div>
+        `;
+        ui.feedback.hidden = false;
+      }
+
+      function updateExamAnswerMeta() {
+        const session = state.session;
+        if (!session || session.mode !== "exam") return;
+        ui.answeredPill.textContent = `Отвечено: ${session.answers.size} из ${session.questions.length}`;
+      }
+
+      function checkCurrent() {
+        const session = state.session;
+        if (!session || session.mode !== "training") return;
+
+        const question = currentQuestion();
+        const selectedId = session.answers.get(question.id);
+        if (!selectedId || session.checked.has(question.id)) return;
+
+        session.checked.add(question.id);
+        renderQuestion();
+        saveProgress();
+        window.requestAnimationFrame(() => {
+          ui.feedback.focus();
+        });
+      }
+
+      function goNext() {
+        const session = state.session;
+        if (!session) return;
+
+        const lastIndex = session.questions.length - 1;
+
+        if (session.mode === "training") {
+          if (!session.checked.has(currentQuestion().id)) return;
+          if (session.index === lastIndex) {
+            completeQuiz("finished");
+            return;
+          }
+        } else if (session.index === lastIndex) {
+          finishExam();
+          return;
+        }
+
+        if (session.index < lastIndex) {
+          session.index += 1;
+          renderQuestion({ focusHeading: true });
+          saveProgress();
+          scrollToTop();
+        }
+      }
+
+      function goPrevious() {
+        const session = state.session;
+        if (!session || session.mode !== "exam" || session.index === 0) return;
+
+        session.index -= 1;
+        renderQuestion({ focusHeading: true });
+        saveProgress();
+        scrollToTop();
+      }
+
+      async function finishExam() {
+        const session = state.session;
+        if (!session || session.mode !== "exam" || session.completed) return;
+
+        const unanswered = session.questions.length - session.answers.size;
+        const text = unanswered > 0
+          ? `Без ответа осталось ${unanswered} ${plural(unanswered, "вопрос", "вопроса", "вопросов")}. После завершения изменить ответы уже не получится.`
+          : "Все вопросы отвечены. После завершения изменить ответы уже не получится.";
+
+        const confirmed = await askConfirm({
+          title: "Завершить работу?",
+          text,
+          confirmLabel: "Завершить",
+          cancelLabel: "Вернуться к вопросам"
+        });
+
+        if (!confirmed || !state.session || state.session.completed) return;
+        completeQuiz("finished");
+      }
+
+      function correctCount(session) {
+        return session.questions.reduce((count, question) => {
+          const correctOption = question.options.find((option) => option.correct);
+          return count + (session.answers.get(question.id) === correctOption.id ? 1 : 0);
+        }, 0);
+      }
+
+      function completeQuiz(reason) {
+        const session = state.session;
+        if (!session || session.completed) return;
+
+        session.completed = true;
+        session.finishedAt = Date.now();
+        stopTimer();
+        closeDialogSilently();
+
+        const total = session.questions.length;
+        const correct = correctCount(session);
+        const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+        state.result = {
+          mode: session.mode,
+          context: session.context,
+          questions: session.questions,
+          answers: session.answers,
+          questionIds: session.questions.map((question) => question.id),
+          correctCount: correct,
+          total,
+          percent,
+          reason
+        };
+        state.resultFilter = "all";
+
+        showScreen("result");
+        renderResult();
+        saveProgress();
+        scrollToTop();
+        focusElement(ui.resultTitle);
+      }
+
+      function getResultTier(percent, correct, total) {
+        if (correct === total) {
+          return {
+            title: "Идеально! Материал освоен",
+            text: "Все ответы верны. Ты уверенно ориентируешься в материале с 1-й по 110-ю страницу.",
+            ring: "var(--green)"
+          };
+        }
+        if (percent >= 83) {
+          return {
+            title: "Отличный результат",
+            text: "Осталось закрепить совсем немного. Загляни в разбор — и можно идти на контрольную.",
+            ring: "var(--green)"
+          };
+        }
+        if (percent >= 58) {
+          return {
+            title: "Хорошая база",
+            text: "Основное ты понимаешь, но несколько вопросов стоит повторить. Начни с разбора ошибок.",
+            ring: "var(--orange)"
+          };
+        }
+        return {
+          title: "Есть над чем поработать",
+          text: "Не переживай: посмотри разбор и короткую памятку, а затем попробуй ещё раз.",
+          ring: "var(--red)"
+        };
+      }
+
+      function renderResult() {
+        const result = state.result;
+        if (!result) return;
+
+        const tier = getResultTier(result.percent, result.correctCount, result.total);
+        const wrongCount = result.total - result.correctCount;
+        const unanswered = result.total - result.answers.size;
+        const exam = result.mode === "exam";
+
+        ui.scoreRing.style.setProperty("--p", `${result.percent}%`);
+        ui.scoreRing.style.setProperty("--ring", tier.ring);
+        ui.scoreValue.textContent = `${result.percent}%`;
+
+        ui.resultEyebrow.textContent = result.reason === "timeout"
+          ? "Время вышло"
+          : exam
+            ? "Пробная контрольная завершена"
+            : result.context === "review"
+              ? "Работа над ошибками завершена"
+              : "Тренировка завершена";
+        ui.resultTitle.textContent = tier.title;
+        ui.resultText.textContent = tier.text;
+
+        if (result.reason === "timeout") {
+          ui.resultNote.hidden = false;
+          ui.resultNote.textContent = "Время на работу закончилось — ответы после таймера не принимались.";
+        } else {
+          ui.resultNote.hidden = true;
+          ui.resultNote.textContent = "";
+        }
+
+        ui.statCorrect.textContent = `${result.correctCount} из ${result.total}`;
+        ui.statWrong.textContent = String(wrongCount);
+        ui.statSkippedWrap.hidden = unanswered === 0;
+        ui.statSkipped.textContent = String(unanswered);
+
+        ui.reviewTabs.hidden = wrongCount === 0;
+        ui.reviewAllBtn.textContent = `Все вопросы (${result.total})`;
+        ui.reviewErrorsBtn.textContent = `Только ошибки (${wrongCount})`;
+        ui.reviewAllBtn.setAttribute("aria-pressed", String(state.resultFilter === "all"));
+        ui.reviewErrorsBtn.setAttribute("aria-pressed", String(state.resultFilter === "errors"));
+
+        ui.reviewMistakesBtn.hidden = wrongCount === 0;
+        ui.reviewMistakesBtn.textContent = `Проработать ошибки (${wrongCount})`;
+        ui.reviewMistakesBtn.classList.toggle("btn--primary", wrongCount > 0);
+        ui.reviewMistakesBtn.classList.toggle("btn--secondary", wrongCount === 0);
+
+        ui.retryBtn.textContent = exam ? "Пройти контрольную ещё раз" : "Пройти тренировку ещё раз";
+        ui.retryBtn.classList.toggle("btn--primary", wrongCount === 0);
+        ui.retryBtn.classList.toggle("btn--secondary", wrongCount > 0);
+
+        renderReview();
+        applyReviewFilter();
+      }
+
+      function renderReview() {
+        const result = state.result;
+        if (!result) return;
+
+        ui.reviewList.innerHTML = result.questions.map((question, index) => {
+          const selectedId = result.answers.get(question.id) || null;
+          const correctOption = question.options.find((option) => option.correct);
+          const selectedOption = question.options.find((option) => option.id === selectedId) || null;
+          const isCorrect = selectedId === correctOption.id;
+
+          return `
+            <details class="review-item ${isCorrect ? "is-correct" : "is-wrong"}" data-correct="${isCorrect}" ${isCorrect ? "" : "open"}>
+              <summary>
+                <span class="review-num">${String(index + 1).padStart(2, "0")}</span>
+                <span class="review-title">${escapeHtml(question.title)}</span>
+                <span class="review-result">${isCorrect ? `${ICONS.tinyCheck}Верно` : `${ICONS.tinyX}Ошибка`}</span>
+              </summary>
+              <div class="review-body">
+                <p class="review-question">${escapeHtml(question.text)}</p>
+                <div class="review-answers">
+                  <div class="review-answer ${isCorrect ? "is-ok" : "is-bad"}">
+                    <span>Твой ответ</span>
+                    <strong>${selectedOption ? escapeHtml(selectedOption.text) : "не выбран"}</strong>
+                  </div>
+                  ${isCorrect ? "" : `
+                    <div class="review-answer is-ok">
+                      <span>Правильный ответ</span>
+                      <strong>${escapeHtml(correctOption.text)}</strong>
+                    </div>
+                  `}
+                </div>
+                <div class="review-explanation">
+                  <span>Почему</span>
+                  <p>${escapeHtml(question.explanation)}</p>
+                </div>
+              </div>
+            </details>
+          `;
+        }).join("");
+      }
+
+      function applyReviewFilter() {
+        const onlyErrors = state.resultFilter === "errors";
+        ui.reviewList.querySelectorAll(".review-item").forEach((item) => {
+          item.hidden = onlyErrors && item.dataset.correct === "true";
+        });
+        ui.reviewAllBtn.setAttribute("aria-pressed", String(!onlyErrors));
+        ui.reviewErrorsBtn.setAttribute("aria-pressed", String(onlyErrors));
+      }
+
+      async function requestHome() {
+        const session = state.session;
+        const inProgress = state.screen === "quiz" && session && !session.completed
+          && (session.answers.size > 0 || session.checked.size > 0);
+
+        if (inProgress) {
+          const confirmed = await askConfirm({
+            title: "Прервать попытку?",
+            text: "Ответы этой попытки не сохранятся. Ты сможешь начать заново в любой момент.",
+            confirmLabel: "Прервать",
+            cancelLabel: "Продолжить",
+            danger: true
+          });
+          if (!confirmed) return;
+        }
+
+        closeDialogSilently();
+        stopTimer();
+        state.session = null;
+        state.result = null;
+        state.resultFilter = "all";
+        showScreen("start");
+        saveProgress();
+        scrollToTop();
+        focusElement(ui.startTitle);
+      }
+
+      /* ---------- Events ---------- */
+
+      document.addEventListener("click", (event) => {
+        const startButton = event.target.closest("[data-start-mode]");
+        if (startButton) {
+          event.preventDefault();
+          startQuiz(startButton.dataset.startMode);
+        }
+      });
+
+      ui.brandHome.addEventListener("click", (event) => {
+        event.preventDefault();
+        requestHome();
+      });
+
+      ui.exitBtn.addEventListener("click", requestHome);
+
+      ui.options.addEventListener("change", (event) => {
+        const input = event.target.closest('input[type="radio"]');
+        if (!input) return;
+
+        const session = state.session;
+        if (!session) return;
+
+        const question = currentQuestion();
+        if (!question) return;
+        if (session.mode === "training" && session.checked.has(question.id)) return;
+
+        session.answers.set(question.id, input.value);
+
+        ui.options.querySelectorAll(".option").forEach((option) => {
+          option.classList.toggle("is-selected", option.dataset.optionId === input.value);
+        });
+
+        if (session.mode === "training") {
+          ui.checkBtn.disabled = false;
+        } else {
+          updateExamAnswerMeta();
+        }
+        saveProgress();
+      });
+
+      ui.checkBtn.addEventListener("click", checkCurrent);
+      ui.nextBtn.addEventListener("click", goNext);
+      ui.prevBtn.addEventListener("click", goPrevious);
+      ui.finishBtn.addEventListener("click", finishExam);
+
+      ui.reviewAllBtn.addEventListener("click", () => {
+        state.resultFilter = "all";
+        applyReviewFilter();
+      });
+
+      ui.reviewErrorsBtn.addEventListener("click", () => {
+        state.resultFilter = "errors";
+        applyReviewFilter();
+      });
+
+      ui.reviewMistakesBtn.addEventListener("click", () => {
+        const result = state.result;
+        if (!result) return;
+
+        const wrongIds = result.questions
+          .filter((question) => {
+            const correctOption = question.options.find((option) => option.correct);
+            return result.answers.get(question.id) !== correctOption.id;
+          })
+          .map((question) => question.id);
+
+        if (wrongIds.length > 0) {
+          startQuiz("training", wrongIds);
+        }
+      });
+
+      ui.retryBtn.addEventListener("click", () => {
+        const result = state.result;
+        if (!result) return;
+        startQuiz(result.mode, result.questionIds);
+      });
+
+      ui.homeBtn.addEventListener("click", requestHome);
+
+      // Warm up all three SVG figures once so the first appearance is instant.
+      Object.values(SVG_FIGURES).forEach((markup) => {
+        const holder = document.createElement("div");
+        holder.innerHTML = markup;
+      });
+
+      // Restore the current attempt after a reload, or show the start screen.
+      restoreProgress();
+
+      // Keep duplicate tabs on the same saved attempt.
+      window.addEventListener("storage", (event) => {
+        if (event.key === STORAGE_KEY) {
+          window.location.reload();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
